@@ -1,7 +1,7 @@
 param(
     [Parameter(Mandatory = $false)]
     [string]$MCreatorRoot = "D:\MCreator",
-    [ValidateSet("2026.2", "2024.4", "2022.2")]
+    [ValidateSet("2026.3", "2026.2", "2024.4", "2022.2")]
     [string]$TargetMCreator = "2026.2",
     # Development only: unvalidated profiles never enter a normal release ZIP.
     [switch]$IncludeExperimental,
@@ -66,7 +66,7 @@ try {
     if ($TargetMCreator -ne "2026.2") {
         $adaptedSources = Join-Path $temporaryRoot "sources"
         Copy-Item -LiteralPath $sourceRoot -Destination $adaptedSources -Recurse
-        $adapter = if ($TargetMCreator -eq "2022.2") { "prepare-mcreator2022.ps1" } else { "prepare-mcreator2024.ps1" }
+        $adapter = if ($TargetMCreator -eq "2022.2") { "prepare-mcreator2022.ps1" } elseif ($TargetMCreator -eq "2024.4") { "prepare-mcreator2024.ps1" } else { "prepare-mcreator2026.ps1" }
         & (Join-Path $projectRoot $adapter) -SourceRoot $adaptedSources
         $sourceRoot = $adaptedSources
     }
@@ -90,6 +90,7 @@ try {
     $releaseProfiles = switch ($TargetMCreator) {
         "2022.2" { @("forge-1.17.1") }
         "2024.4" { @("forge-1.20.1", "neoforge-1.21.1") }
+        "2026.3" { @("forge-1.20.1", "neoforge-1.21.1", "neoforge-1.21.8", "neoforge-26.1.2", "neoforge-26.2", "fabric-26.2", "fabric-26.1.2", "neoforge-26.3") }
         default { @("forge-1.20.1", "neoforge-1.21.1", "neoforge-1.21.8", "neoforge-26.1.2", "neoforge-26.2", "fabric-26.2") }
     }
     if (-not $IncludeExperimental) {
@@ -101,7 +102,7 @@ try {
         }
     }
     Copy-Item -Path (Join-Path $classesDir "*") -Destination $stagingDir -Recurse -Force
-    if ($TargetMCreator -ne "2026.2") {
+    if ($TargetMCreator -in @("2022.2", "2024.4")) {
         if ($TargetMCreator -eq "2022.2") {
             $pluginManifest.PSObject.Properties.Remove("supportedversions")
             $pluginManifest | Add-Member minversion 202200200000
@@ -124,6 +125,7 @@ try {
             Remove-Item -LiteralPath (Join-Path $stagingDir "neoforge-1.21.1/generator.yaml")
         }
     }
+    if ($TargetMCreator -eq "2026.3") { $pluginManifest.supportedversions = @(2026003) }
     $catalog = @(foreach ($profile in Get-ChildItem -LiteralPath $stagingDir -Directory | Sort-Object Name) {
         if (-not (Test-Path -LiteralPath (Join-Path $profile.FullName "custombook.definition.yaml"))) { continue }
         $parts = $profile.Name.Split("-", 2)

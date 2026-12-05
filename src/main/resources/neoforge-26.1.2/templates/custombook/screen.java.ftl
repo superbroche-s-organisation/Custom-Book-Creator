@@ -33,6 +33,8 @@ public class ${name}BookScreen extends Screen {
     private static final int DESIGN_H = PAGE_H + PAD * 2 + <#if data.hasWritingZones()>50<#else>0</#if>;
     private static final int DEFAULT_SIZE = 12;
     private static final int CATEGORY_ROWS = 11;
+    private static final boolean BOOK_BACKGROUND_IMAGE = ${ (data.getBookBackgroundMode() == "GUI")?c};
+    private static final int BOOK_SIDEBAR_COLOR = <#if data.getBookBackgroundMode() == "DEFAULT">0xFF342D27<#else>0xFF${data.getBookSidebarColor()?substring(1)}</#if>;
     private static final boolean HIDE_NEXT_ARROW_AT_CATEGORY_END = ${data.hideNextArrowAtCategoryEnd?c};
     private static final Pattern TAG_PATTERN = Pattern.compile("\\[(/?)(b|i|u|s|obf|size|color|url|page|align)(?:=([^\\]]+))?\\]", Pattern.CASE_INSENSITIVE);
 
@@ -205,10 +207,20 @@ public class ${name}BookScreen extends Screen {
         int pageY = PAD;
         int sideY = PAD;
 
+        <#if data.getBookBackgroundMode() == "DEFAULT">
         fillD(graphics, startX, sideY, startX + SIDEBAR_W, sideY + PAGE_H, 0xEE28231F);
         fillD(graphics, startX + 5, sideY + 5, startX + SIDEBAR_W - 5, sideY + PAGE_H - 5, 0xFF342D27);
         fillD(graphics, pageX - 3, pageY - 3, pageX + PAGE_W + 3, pageY + PAGE_H + 3, 0xFF6C5033);
         fillD(graphics, pageX, pageY, pageX + PAGE_W, pageY + PAGE_H, 0xFFFFF4D6);
+        <#else>
+        fillD(graphics, startX, sideY, startX + SIDEBAR_W, sideY + PAGE_H, parseHexColor("${data.getBookBorderColor()}", 0xFF6C5033));
+        fillD(graphics, startX + 5, sideY + 5, startX + SIDEBAR_W - 5, sideY + PAGE_H - 5, parseHexColor("${data.getBookSidebarColor()}", 0xFF342D27));
+        fillD(graphics, pageX - 3, pageY - 3, pageX + PAGE_W + 3, pageY + PAGE_H + 3, parseHexColor("${data.getBookBorderColor()}", 0xFF6C5033));
+        fillD(graphics, pageX, pageY, pageX + PAGE_W, pageY + PAGE_H, parseHexColor("${data.getBookPageColor()}", 0xFFFFF4D6));
+        <#if data.getBookBackgroundMode() == "GUI" && data.getBookBackgroundImage()?has_content>
+        renderResourceImage(graphics, "${data.getBookBackgroundImage()?j_string}", "SCREEN", startX, sideY, CONTENT_W, PAGE_H);
+        </#if>
+        </#if>
 
         drawCenteredD(graphics, Component.literal(translated("title", "${data.getSafeBookTitle()?j_string}")), startX + SIDEBAR_W / 2, sideY + 16, 0xFFFFE5B8);
         renderCategories(graphics, startX + 13, sideY + 42, SIDEBAR_W - 26);
@@ -318,7 +330,7 @@ public class ${name}BookScreen extends Screen {
         }
         scrollCategories(0);
         int rows = Math.min(CATEGORY_ROWS, CATEGORIES.length);
-        fillD(graphics, x - 4, y - 4, x + w + 4, y - 4 + rows * 23, 0xFF342D27);
+        if (!BOOK_BACKGROUND_IMAGE) fillD(graphics, x - 4, y - 4, x + w + 4, y - 4 + rows * 23, BOOK_SIDEBAR_COLOR);
         for (int row = 0; row < rows; row++) {
             int index = categoryMenuScroll + row;
             Category category = CATEGORIES[index];

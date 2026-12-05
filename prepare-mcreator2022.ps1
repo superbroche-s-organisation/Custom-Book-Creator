@@ -10,8 +10,11 @@ foreach ($file in Get-ChildItem -LiteralPath $root -Filter "*.java" -File -Recur
             'import fr.superbroche.mcreator.custombook.legacy.' + $class + ';')
     }
     $text = $text.Replace('import net.mcreator.workspace.references.TextureReference;', '')
-    $text = $text.Replace('@TextureReference(value=TextureType.ITEM)', '')
+    $text = $text.Replace('@TextureReference(value=TextureType.ITEM)', '').Replace('@TextureReference(value=TextureType.SCREEN)', '')
     $text = $text.Replace('case Model.Type.JSON', 'case JSON').Replace('case Model.Type.OBJ', 'case OBJ')
+    if ($file.Name -eq "BookBackgroundEditor.java") {
+        $text = $text.Replace(".addColorSelectedListener(", ".setColorSelectedListener(")
+    }
     if ($file.Name -eq "BookTranslations.java") {
         $text = $text.Replace("var values = new LinkedHashMap<String, String>();", "var values = new java.util.concurrent.ConcurrentHashMap<String, String>();")
     }

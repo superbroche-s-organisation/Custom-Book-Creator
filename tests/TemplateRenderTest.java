@@ -145,6 +145,7 @@ public final class TemplateRenderTest {
         book.destroyAnyBlock = true;
         book.startingBook = true;
         book.glow = true;
+        book.setBookBackground(new CustomBook.BackgroundDesign("GUI", "#F0E0D0", "#203040", "#405060", "audit_background"));
         book.hideNextArrowAtCategoryEnd = true;
         book.itemTexture = "minecraft:item/clock";
         book.categories.clear();

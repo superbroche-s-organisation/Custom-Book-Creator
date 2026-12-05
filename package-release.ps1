@@ -11,6 +11,7 @@ if ($LASTEXITCODE -ne 0 -or $status.Count) { throw "Commit the reviewed sources 
 $destination = [IO.Path]::GetFullPath($OutputDirectory)
 if (Test-Path -LiteralPath $destination) { throw "Output directory already exists; no files were overwritten." }
 $targets = [ordered]@{
+    "2026.3" = @("fabric-26.1.2", "fabric-26.2", "forge-1.20.1", "neoforge-1.21.1", "neoforge-1.21.8", "neoforge-26.1.2", "neoforge-26.2", "neoforge-26.3")
     "2026.2" = @("fabric-26.2", "forge-1.20.1", "neoforge-1.21.1", "neoforge-1.21.8", "neoforge-26.1.2", "neoforge-26.2")
     "2024.4" = @("forge-1.20.1", "neoforge-1.21.1")
     "2022.2" = @("forge-1.17.1")
@@ -76,9 +77,9 @@ try {
 } finally { $sourceArchive.Dispose() }
 $expectedAssets = @($plugins | ForEach-Object { Split-Path -Leaf $_ }) + @($sourcesName)
 $actualAssets = @(Get-ChildItem -LiteralPath $destination -File | ForEach-Object Name)
-if ($actualAssets.Count -ne 4 -or
+if ($actualAssets.Count -ne 5 -or
     (($actualAssets | Sort-Object) -join ',') -ne (($expectedAssets | Sort-Object) -join ',')) {
-    throw "A GitHub release must contain exactly the three plugin ZIPs and the sources ZIP."
+    throw "A GitHub release must contain exactly the four plugin ZIPs and the sources ZIP."
 }
-Write-Output "RELEASE_ASSETS_OK count=4"
+Write-Output "RELEASE_ASSETS_OK count=5"
 Get-ChildItem -LiteralPath $destination -File | Select-Object Name, Length

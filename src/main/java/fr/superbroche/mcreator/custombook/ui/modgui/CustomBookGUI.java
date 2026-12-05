@@ -128,6 +128,16 @@ extends ModElementGUI<CustomBook> {
     private static final int MAX_GIF_FRAMES = 500;
     private static final long MAX_DECODED_GIF_PIXELS = 64_000_000L;
     private final MCreator app;
+    private fr.superbroche.mcreator.custombook.ui.BookBackgroundEditor bookBackground;
+    private static final class BookDesignSnapshot {
+        private java.util.List<CustomBook.BookCategory> categories;
+        private CustomBook.BackgroundDesign background;
+        BookDesignSnapshot(java.util.List<CustomBook.BookCategory> categories, CustomBook.BackgroundDesign background) {
+            this.categories = categories; this.background = background;
+        }
+        java.util.List<CustomBook.BookCategory> categories() { return categories; }
+        CustomBook.BackgroundDesign background() { return background; }
+    }
     private final JTextField displayName = new JTextField("Custom Book", 32);
     private final JTextField bookTitle = new JTextField("Custom Book", 32);
     private final JTextField author = new JTextField("Unknown", 32);
@@ -253,6 +263,7 @@ extends ModElementGUI<CustomBook> {
         this.itemModel.setPreferredSize(new Dimension(360, 42));
         this.reloadModelChoices();
         this.configureCompactPropertyFields();
+        this.bookBackground = new fr.superbroche.mcreator.custombook.ui.BookBackgroundEditor(app, this::bookEdited);
         this.addPage(CustomBookGUI.tr("page.visuals"), this.createVisualsPage());
         this.addPage(CustomBookGUI.tr("page.properties"), this.createPropertiesPage());
         this.addPage(tr("page.interaction"), this.createInteractionPage());
@@ -444,7 +455,10 @@ extends ModElementGUI<CustomBook> {
         jPanel5.setOpaque(false);
         jPanel5.add(this.glow);
         this.addRow(jPanel2, gridBagConstraints, n++, CustomBookGUI.tr("field.glowing_effect"), jPanel5, "custombook/visuals/glow");
-        jPanel.add((Component)jPanel2, "North");
+        JPanel visuals = new JPanel(new BorderLayout(8, 14));
+        visuals.add(jPanel2, BorderLayout.NORTH);
+        if (bookBackground != null) visuals.add(bookBackground, BorderLayout.CENTER);
+        jPanel.add(visuals, BorderLayout.NORTH);
         return jPanel;
     }
 
@@ -2285,6 +2299,10 @@ extends ModElementGUI<CustomBook> {
         queueBookHistory();
     }
 
+    private CustomBook.BackgroundDesign backgroundSettings() {
+        return bookBackground == null ? new CustomBook.BackgroundDesign(null, null, null, null, null) : bookBackground.design();
+    }
+
     private fr.superbroche.mcreator.custombook.ui.BookEditHistory.State bookHistoryState() {
         java.util.List<CustomBook.BookCategory> categories = new ArrayList<>();
         for (int i = 0; i < rootNode.getChildCount(); i++) {
@@ -2297,7 +2315,7 @@ extends ModElementGUI<CustomBook> {
                 copy.pages.add((CustomBook.BookPage) ((DefaultMutableTreeNode) node.getChildAt(j)).getUserObject());
             categories.add(copy);
         }
-        return new fr.superbroche.mcreator.custombook.ui.BookEditHistory.State(historyJson.toJson(categories),
+        return new fr.superbroche.mcreator.custombook.ui.BookEditHistory.State(historyJson.toJson(new BookDesignSnapshot(categories, backgroundSettings())),
                 activePage == null ? null : activePage.id, activeElement == null ? null : activeElement.id, editingTitle);
     }
 
@@ -2339,7 +2357,9 @@ extends ModElementGUI<CustomBook> {
         try {
             rootNode.removeAllChildren();
             DefaultMutableTreeNode selected = null;
-            for (CustomBook.BookCategory category : historyJson.fromJson(state.json(), CustomBook.BookCategory[].class)) {
+            BookDesignSnapshot snapshot = historyJson.fromJson(state.json(), BookDesignSnapshot.class);
+            if (bookBackground != null && snapshot.background() != null) bookBackground.load(snapshot.background());
+            for (CustomBook.BookCategory category : snapshot.categories()) {
                 DefaultMutableTreeNode categoryNode = new DefaultMutableTreeNode(category);
                 for (CustomBook.BookPage page : category.pages) {
                     DefaultMutableTreeNode pageNode = new DefaultMutableTreeNode(page);
@@ -2742,6 +2762,7 @@ extends ModElementGUI<CustomBook> {
 
     public void openInEditingMode(CustomBook customBook) {
         ArrayList<TabEntry> arrayList;
+        if (bookBackground != null) bookBackground.load(customBook.getBookBackground());
         this.displayName.setText(customBook.name == null ? "Custom Book" : customBook.name);
         this.bookTitle.setText(customBook.getSafeBookTitle());
         this.author.setText(customBook.getSafeAuthor());
@@ -2879,6 +2900,7 @@ extends ModElementGUI<CustomBook> {
         this.syncCategoryPageListsFromTree();
         this.repairButtonTargets();
         CustomBook customBook = new CustomBook(this.modElement);
+        customBook.setBookBackground(backgroundSettings());
         customBook.name = CustomBookGUI.safeText(this.displayName, this.modElement.getName());
         customBook.bookTitle = CustomBookGUI.limit(CustomBookGUI.safeText(this.bookTitle, customBook.name), 32);
         customBook.author = CustomBookGUI.limit(CustomBookGUI.safeText(this.author, "Unknown"), 256);
@@ -3573,10 +3595,13 @@ extends ModElementGUI<CustomBook> {
             double d = this.scale();
             graphics2D.translate(this.originX(), this.originY());
             graphics2D.scale(d, d);
-            graphics2D.setColor(new Color(68, 48, 31));
-            graphics2D.fillRoundRect(-3, -3, 262, 326, 6, 6);
-            graphics2D.setColor(new Color(255, 246, 218));
-            graphics2D.fillRect(0, 0, 256, 320);
+            if (bookBackground != null) bookBackground.paintPage(graphics2D);
+            else {
+                graphics2D.setColor(new Color(68, 48, 31));
+                graphics2D.fillRoundRect(-3, -3, 262, 326, 6, 6);
+                graphics2D.setColor(new Color(255, 246, 218));
+                graphics2D.fillRect(0, 0, 256, 320);
+            }
             if (CustomBookGUI.this.showGrid.isSelected()) {
                 int n;
                 int n2 = CustomBookGUI.this.snapToGrid.isSelected() ? Math.max(4, this.gridStep()) : 16;

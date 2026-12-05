@@ -23,7 +23,13 @@ public final class NativeMCreatorSaveTest {
             net.mcreator.Launcher.version = new net.mcreator.util.MCreatorVersionNumber(version);
             test2024SaveButtons = "2024.4".equals(version.getProperty("mcreator"));
             PreferencesManager.PREFERENCES = new net.mcreator.preferences.data.PreferencesData();
-            PreferencesManager.PREFERENCES.hidden.enableJavaPlugins.set(true);
+            try {
+                var flag = PreferencesManager.PREFERENCES.hidden.getClass().getField("enableJavaPlugins");
+                Object entry = flag.get(PreferencesManager.PREFERENCES.hidden);
+                entry.getClass().getMethod("set", Object.class).invoke(entry, true);
+            } catch (NoSuchFieldException removedIn20263) {
+                // 2026.3 no longer exposes this old Java-plugin opt-in preference.
+            }
             PluginLoader.initInstance();
             if (!PluginLoader.INSTANCE.getFailedPlugins().isEmpty())
                 throw new AssertionError("Plugin loading failed: " + PluginLoader.INSTANCE.getFailedPlugins());
@@ -69,6 +75,7 @@ public final class NativeMCreatorSaveTest {
         Files.createDirectories(directory);
         Workspace workspace = Workspace.createWorkspace(directory.resolve("book_audit.mcreator").toFile(), settings);
         try {
+            NativeBookBackgroundUITest.verify(workspace);
             ModElement element = new ModElement(workspace, "AuditBook", PluginElementTypes.CUSTOMBOOK);
             CustomBook book = new CustomBook(element);
             if (test2024SaveButtons) {
@@ -80,6 +87,7 @@ public final class NativeMCreatorSaveTest {
             workspace.addModElement(element);
             for (boolean writable : new boolean[]{false, true}) {
                 if (writable) book.getBookCategories().get(0).pages.get(0).elements.add(CustomBook.BookElement.input());
+                book.setBookBackground(new CustomBook.BackgroundDesign(writable ? "GUI" : "COLORS", "#123456", "#234567", "#345678", "background_audit"));
                 workspace.getModElementManager().storeModElement(book);
                 if (!workspace.getGenerator().generateBase()) throw new AssertionError(profile + ": base generation failed");
                 if (!workspace.getGenerator().generateElement(book)) throw new AssertionError(profile + ": book generation failed");
@@ -88,6 +96,10 @@ public final class NativeMCreatorSaveTest {
                 workspace.getFileManager().saveWorkspaceDirectlyAndWait();
                 workspace.getModElementManager().invalidateCache();
                 if (!(element.getGeneratableElement() instanceof CustomBook)) throw new AssertionError("Stored book cannot reload");
+                CustomBook restored = (CustomBook) element.getGeneratableElement();
+                if (!restored.getBookBackgroundMode().equals(writable ? "GUI" : "COLORS")
+                        || !restored.getBookPageColor().equals("#123456") || !restored.getBookBackgroundImage().equals("background_audit"))
+                    throw new AssertionError("Book background did not survive native storage/reload");
                 System.out.println("NATIVE_SAVE_OK " + profile + " writable=" + writable);
             }
         } finally { workspace.close(); }

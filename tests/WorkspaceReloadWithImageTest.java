@@ -87,8 +87,11 @@ public final class WorkspaceReloadWithImageTest {
         Gson gson = (Gson)gsonField.get(manager);
         Field stackField = ModElementManager.class.getDeclaredField("modElementsInConversion");
         stackField.setAccessible(true);
+        Object conversionStack = stackField.get(manager);
+        // 2026.3 isolates element conversion stacks per thread.
+        if (conversionStack instanceof ThreadLocal<?> local) conversionStack = local.get();
         @SuppressWarnings("unchecked")
-        Stack<ModElement> stack = (Stack<ModElement>)stackField.get(manager);
+        Stack<ModElement> stack = (Stack<ModElement>)conversionStack;
         GeneratableElement loaded;
         stack.push(modElement);
         try {

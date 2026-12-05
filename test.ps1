@@ -1,7 +1,7 @@
 param(
     [Parameter(Mandatory = $false)]
     [string]$MCreatorRoot = "D:\MCreator",
-    [ValidateSet("2026.2", "2024.4")]
+    [ValidateSet("2026.3", "2026.2", "2024.4")]
     [string]$TargetMCreator = "2026.2",
     # When supplied, TemplateRenderTest keeps its generated Java sources here
     # for compilation against the corresponding Minecraft/NeoForge libraries.

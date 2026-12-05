@@ -60,3 +60,20 @@ $client = $client.Replace("InteractionResultHolder.pass(player.getItemInHand(han
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot "compatibility/templates/fabric_starting_book_modern.java.ftl") -Destination (Join-Path $fabricTemplates "starting_book_events.java.ftl") -Force
 Copy-Item -LiteralPath (Join-Path $fabricTemplates "item_model.json.ftl") -Destination (Join-Path $fabricTemplates "item_model_custom_obj.json.ftl") -Force
 Write-Host "Prepared NeoForge / Fabric 26.2 extensions."
+
+# Fabric 26.1.2 shares the pre-26.2 screen API, while using Fabric callbacks.
+$fabric2612 = Join-Path $root "fabric-26.1.2"
+Copy-Item -LiteralPath $nextFabric -Destination $fabric2612 -Recurse -Force
+Copy-Item -LiteralPath (Join-Path $source "templates/custombook/screen.java.ftl") -Destination (Join-Path $fabric2612 "templates/custombook/screen.java.ftl") -Force
+# A missing NeoForge custom-model template is irrelevant to Fabric's texture fallback.
+Remove-Item -LiteralPath (Join-Path $fabric2612 "generator.yaml") -ErrorAction SilentlyContinue
+$neo263 = Join-Path $root "neoforge-26.3"
+Copy-Item -LiteralPath $nextNeo -Destination $neo263 -Recurse -Force
+foreach ($file in Get-ChildItem -LiteralPath (Join-Path $neo263 "templates/custombook") -Filter "*.java.ftl" -File) {
+    $text = [IO.File]::ReadAllText($file.FullName)
+    $text = $text.Replace('Util.getPlatform().openUri(url)', 'com.mojang.blaze3d.Blaze3D.openUri(java.net.URI.create(url))')
+    $text = $text.Replace('}, url, false));', '}, java.net.URI.create(url), false));')
+    $text = $text.Replace('player.drop(book, false)', 'player.drop(book, false, net.minecraft.util.Prediction.SERVER_ONLY)')
+    [IO.File]::WriteAllText($file.FullName, $text, $utf8)
+}
+Write-Host "Prepared Fabric 26.1.2 and NeoForge 26.3 extensions."

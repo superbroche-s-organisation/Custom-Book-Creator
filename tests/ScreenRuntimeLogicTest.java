@@ -51,6 +51,8 @@ public final class ScreenRuntimeLogicTest {
                 public class ScreenLogicFixture extends ScreenParent {
                     private static final int DEFAULT_SIZE = 12;
                     private static final int CATEGORY_ROWS = 11, PAD = 5, SIDEBAR_W = 140;
+                    private static final boolean BOOK_BACKGROUND_IMAGE = false;
+                    private static final int BOOK_SIDEBAR_COLOR = 0xFF342D27;
                     private static Category[] CATEGORIES;
                     private static boolean HIDE_NEXT_ARROW_AT_CATEGORY_END;
                     private int categoryIndex, pageIndex, categoryMenuScroll;

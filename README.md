@@ -1,8 +1,10 @@
-# Custom Book Creator 2.2.1
+# Custom Book Creator 2.3 — test build
 
-Source code for **Custom Book Creator**, with separate plugin packages for **MCreator 2026.2, 2024.4 and 2022.2**.
+Source code for **Custom Book Creator**, with separate plugin packages for **MCreator 2026.3, 2026.2, 2024.4 and 2022.2**.
 
 Author: **Superbroche**.
+
+**V2.3 (`2.3.0-test.1`) is available for testing, with source changes pushed to GitHub and no new GitHub release.** It adds MCreator 2026.3, NeoForge 26.3, Fabric 26.1.2 on 2026.3, and book backgrounds using native MCreator color controls or a GUI texture. Choose **Visuals → Book background**. Existing books retain the default background. See the [V2.3 test notes](docs/2.3.0/PATCH_NOTES.md) and [validation](docs/2.3.0/VALIDATION.md).
 
 **V2.2** adds independent sound/music page elements using Minecraft's **Jukebox/Note Blocks** volume, general Undo/Redo and Delete, inline player writing with controls below the page, a scrollable category list, centered signing, detailed writing help and visual book-content translations. The translation editor displays white text while preserving actual colors, including rich copy/paste.
 
@@ -18,13 +20,14 @@ This release succeeds V2.1.0 and includes the four unpublished 2.2 test snapshot
 
 | Plugin ZIP | Generator profiles in the archive |
 | --- | --- |
+| MCreator 2026.3 | Forge 1.20.1; NeoForge 1.21.1, 1.21.8, 26.1.2, 26.2, 26.3; Fabric 26.1.2, 26.2 |
 | MCreator 2026.2 | Forge 1.20.1; NeoForge 1.21.1, 1.21.8, 26.1.2, 26.2; Fabric 26.2 |
 | MCreator 2024.4 | Forge 1.20.1; NeoForge 1.21.1 |
 | MCreator 2022.2 | Forge 1.17.1 |
 
 For **Minecraft 1.21.1 / NeoForge on MCreator 2026.2**, use the **MCreator2026.2** plugin ZIP and an installed NeoForge 1.21.1 generator compatible with MCreator 2026.2. This combination is included and revalidated in `2.2.1`; see the [test report](docs/2.2.1/VALIDATION.md#mcreator-20262--neoforge-1211).
 
-A matching **workspace generator compatible with that MCreator version** must also be installed. The plugin ZIP does not supply a complete generator and cannot downgrade a workspace. The 2022.2 ZIP uses Java 17 plugin bytecode; the other two use Java 21. Generated game code follows the selected generator's Java requirements.
+A matching **workspace generator compatible with that MCreator version** must also be installed. The plugin ZIP does not supply a complete generator and cannot downgrade a workspace. The 2022.2 ZIP uses Java 17 plugin bytecode; the other three use Java 21. Generated game code follows the selected generator's Java requirements.
 
 V2.2 deliberately ships only profiles with successful generated-code compilation. It does **not** promise every Forge/NeoForge/Fabric combination from 1.17.1 to 26.2. The other experimental 1.20.x adapters remain in the sources but are excluded from standard release ZIPs. If your V2 workspace uses one of those excluded profiles, keep its previous plugin until that port is validated; back up before changing plugins. Build with `-IncludeExperimental` only for development (the output is explicitly named `-experimental`).
 
@@ -33,17 +36,17 @@ V2.2 deliberately ships only profiles with successful generated-code compilation
 Run from PowerShell:
 
 ```powershell
-.\build.ps1 -MCreatorRoot "C:\Path\To\MCreator"
+.\build.ps1 -MCreatorRoot "C:\Path\To\MCreator20263" -TargetMCreator 2026.3
 ```
 
-The script compiles against the selected MCreator installation and creates the installable ZIP in `dist`. For older packages add `-TargetMCreator 2024.4` or `-TargetMCreator 2022.2` and use that version's installation path.
+The script compiles against the selected MCreator installation and creates the installable ZIP in `dist`. For older packages add `-TargetMCreator 2026.2`, `-TargetMCreator 2024.4` or `-TargetMCreator 2022.2` and use that version's installation path.
 
-GitHub releases attach exactly four files: the three MCreator plugin ZIPs and `CustomBookCreator-v<VERSION>-sources.zip`. Documentation, checksums, icons and upload kits are not separate release attachments. `package-release.ps1 -OutputDirectory <new-folder>` prepares and validates this four-file upload directory. See [release rules](AGENTS.md).
+From V2.3 onward, GitHub releases attach exactly five files: the four MCreator plugin ZIPs and `CustomBookCreator-v<VERSION>-sources.zip`. Documentation, checksums, icons and upload kits are not separate release attachments. `package-release.ps1 -OutputDirectory <new-folder>` prepares and validates this five-file upload directory. See [release rules](AGENTS.md).
 
 ## Test
 
 ```powershell
-.\test.ps1 -MCreatorRoot "C:\Path\To\MCreator" -GeneratedSourcesDirectory "build\generated-validation"
+.\test.ps1 -MCreatorRoot "C:\Path\To\MCreator20263" -TargetMCreator 2026.3 -GeneratedSourcesDirectory "build\generated-validation"
 ```
 
 This rebuilds the plugin and runs the applicable Java regression tests. The optional output directory retains representative generated sources for compilation against Minecraft and loader APIs. Use `test-mcreator2022.ps1` for the legacy package. See the [validation report](docs/2.2.0/VALIDATION.md) for exact commands and remaining manual checks.

@@ -56,6 +56,10 @@ foreach ($profile in Get-ChildItem -LiteralPath $root -Directory) {
             $source = $source.Replace("graphics.drawString(", "graphics.text(")
             $source = $source.Replace("graphics.drawWordWrap(", "graphics.textWithWordWrap(")
         }
+        if ($modern -and $loader -eq "fabric") {
+            $source = $source.Replace('PayloadTypeRegistry.playC2S()', 'PayloadTypeRegistry.serverboundPlay()')
+            $source = $source.Replace('PayloadTypeRegistry.playS2C()', 'PayloadTypeRegistry.clientboundPlay()')
+        }
         Write-WritingTemplate (Join-Path $templateDir $entry.Key) ($assign + $source)
         $entries += "  - template: custombook/" + $entry.Key + "`n    name: `"@SRCROOT/@BASEPACKAGEPATH/" +
                 $entry.Value + "`"`n    condition: hasWritingZones()`n"

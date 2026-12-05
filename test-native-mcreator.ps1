@@ -12,7 +12,15 @@ Push-Location "$root/core"
 try { & "$sdk/jdk/bin/jar.exe" xf "$sdk/mcreator.exe" net META-INF } finally { Pop-Location }
 if ($LASTEXITCODE -ne 0) { throw "Core extraction failed" }
 $cp = (@("$root/core", $plugin) + @(Get-ChildItem "$sdk/lib" -Filter "*.jar" | ForEach-Object FullName)) -join ";"
-$testSources = @("$PSScriptRoot/integration/NativeMCreatorSaveTest.java")
+$testSources = @("$PSScriptRoot/integration/NativeMCreatorSaveTest.java", "$PSScriptRoot/integration/NativeBookBackgroundUITest.java")
+if ((Get-Content -LiteralPath "$root/core/META-INF/MANIFEST.MF" -Raw) -match 'MCreator-Version: 2026\.3') {
+    $uiTest = [IO.File]::ReadAllText("$PSScriptRoot/integration/NativeBookBackgroundUITest.java")
+    $uiTest = $uiTest.Replace('super(null,null,false)', 'super(null,null)')
+    $uiTest = $uiTest.Replace('@Override protected void reloadWorkspaceTabContentsImpl(){}',
+        '@Override public net.mcreator.ui.workspace.AbstractMainWorkspacePanel getWorkspacePanel(){return null;}')
+    [IO.File]::WriteAllText("$root/NativeBookBackgroundUITest.java", $uiTest, [Text.UTF8Encoding]::new($false))
+    $testSources = @("$PSScriptRoot/integration/NativeMCreatorSaveTest.java", "$root/NativeBookBackgroundUITest.java")
+}
 if ((Get-Content -LiteralPath "$root/core/META-INF/MANIFEST.MF" -Raw) -match 'MCreator-Version: 2024\.4') {
     $testSources += "$PSScriptRoot/integration/NativeMCreator2024SaveButtonsTest.java"
 }

@@ -1,3 +1,18 @@
+# Unreleased — 2.3.0-test.1
+
+Author: **Superbroche** | December 5, 2026
+
+- Add a separate MCreator 2026.3 plugin ZIP, compiled against stable 2026.3.49611. Preserve the 2022.2, 2024.4 and 2026.2 variants.
+- Adapt the removed `IItem` capability to `IMCItemProvider` on 2026.3.
+- Add NeoForge 26.3 support, including its URI-based link confirmation/browser API and server-only drop prediction argument for starting books.
+- Add Fabric 26.1.2 support to the 2026.3 package, including current Fabric payload registries, writing and starting-book integration.
+- Add **Visuals → Book background**: default appearance, custom page/sidebar/border colors through MCreator's native selectors, or one GUI texture stretched across the book.
+- Show the page portion of the GUI skin in the editor preview. Save and reload background settings, track the GUI texture through MCreator resource references and include background changes in general Undo/Redo.
+- Preserve the existing appearance of older books. Validate malformed colors, modes and image resource names.
+- Update regression/native fixtures for 2026.3 and add background migration, native color events, texture reset, preview pixel, persistence and generated-template checks.
+
+This is a test build. Sources are pushed without creating a GitHub release. See [test notes](docs/2.3.0/PATCH_NOTES.md) and [validation](docs/2.3.0/VALIDATION.md).
+
 # Changelog — 2.2.1
 
 Author: **Superbroche** | October 27, 2026

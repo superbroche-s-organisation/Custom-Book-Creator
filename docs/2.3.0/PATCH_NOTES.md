@@ -1,0 +1,42 @@
+# Custom Book Creator V2.3 — test 1
+
+Author: **Superbroche** | December 5, 2026
+
+Version: `2.3.0-test.1`. This build is for testing before publication. Source changes are pushed to GitHub; no GitHub release is created.
+
+## MCreator 2026.3
+
+A separate ZIP supports stable MCreator 2026.3.49611, including NeoForge 26.3 and the existing NeoForge 1.21.1 target. The plugin's item capability is adapted to the changed MCreator API. NeoForge 26.3 links keep Minecraft's confirmation screen and use the new URI/browser API; starting-book overflow drops use the server-only prediction mode.
+
+Previous plugin variants are retained:
+
+| MCreator ZIP | Included generator extensions |
+| --- | --- |
+| 2026.3 | Forge 1.20.1; NeoForge 1.21.1, 1.21.8, 26.1.2, 26.2, 26.3; Fabric 26.1.2, 26.2 |
+| 2026.2 | Forge 1.20.1; NeoForge 1.21.1, 1.21.8, 26.1.2, 26.2; Fabric 26.2 |
+| 2024.4 | Forge 1.20.1; NeoForge 1.21.1 |
+| 2022.2 | Forge 1.17.1 |
+
+Each target requires a compatible complete generator installed separately. A packaged extension does not make an older generator compatible with a new MCreator version. Native 2026.3 checks specifically cover its NeoForge 1.21.1/26.3 generators and the Fabric 26.1.2 generator described in the validation report. Other retained extensions still require matching generator ports.
+
+## Book backgrounds
+
+Open **Visuals → Book background** and choose:
+
+- **Default:** retain the existing book appearance.
+- **Custom colors:** use MCreator's native color selectors for the page, category sidebar and border.
+- **GUI image:** choose a GUI/screen texture from MCreator. One image stretches over the complete book area, including both panels and the gap. A 410 × 320 image matches the book's design proportions. The writing buttons below the page remain separate.
+
+The editor preview displays the page portion of the full-book skin. Grid snapping and existing text/title/element editing continue to work. Background changes participate in the book's general Undo/Redo. Selecting Default and clearing/reloading an image do not leave a stale texture selection.
+
+Existing books use Default until edited. Colors and GUI references survive saving and reopening. The GUI texture is stored as a native screen-texture reference. Invalid settings fall back to valid defaults; missing assets retain their saved reference rather than silently erasing it.
+
+## Fabric 26.1.2
+
+The MCreator 2026.3 ZIP adds Fabric 26.1.2 item opening, book UI, writing, presets, signing, sound and starting-book templates. Networking uses the current Fabric serverbound/clientbound payload registries. Generated Java is compiled against Fabric Loader 0.20.1 and Fabric API 0.155.3+26.1.2.
+
+## Installation for testing
+
+Close MCreator, keep only one Custom Book Creator ZIP installed and use the ZIP matching your MCreator version. For the latest version, install `CustomBookCreator-MCreator2026.3-v2.3.0-test.1.zip`. Restart MCreator, save a book and regenerate existing workspace code before launching the mod. A separate compatible Fabric generator is needed for Fabric workspaces.
+
+Please test the three background modes, Undo/Redo, save/reopen, writing/signing and first-join starting books in your own mod before publication. Automated/native tests do not replace a complete gameplay test; see [validation](VALIDATION.md).
