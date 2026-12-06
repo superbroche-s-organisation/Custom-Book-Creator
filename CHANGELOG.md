@@ -1,3 +1,17 @@
+# Changelog — 2.3.0
+
+Author: **Superbroche** | December 6, 2026
+
+- Add MCreator 2026.3 support while retaining separate 2022.2, 2024.4 and 2026.2 plugin downloads.
+- Add NeoForge 26.3 and Fabric 26.1.2 generator extensions to the MCreator 2026.3 package, with updated game APIs and networking.
+- Add a **Customization** category between Visuals and Properties, with native MCreator color selectors or a GUI-image book background.
+- Add a live full-book preview showing the selected page's content, title, images, buttons and category menu.
+- Add an option to hide the left category menu and center the page, keeping writing/signing available. Preserve existing books' appearance and menu by default.
+- Include background/menu settings in save/reload and general Undo/Redo. Hide inactive color/image controls and preserve GUI-skin cropping when the menu is hidden.
+- Preserve the 2024.4 Save-button fix and update its validation page index. Adapt the new category to the 2022.2 page API.
+
+Release downloads contain exactly the four MCreator plugin ZIPs and the sources ZIP. See [patch notes](docs/2.3.0/PATCH_NOTES.md) and [validation](docs/2.3.0/VALIDATION.md).
+
 # Unreleased — 2.3.0-test.3
 
 Author: **Superbroche** | December 6, 2026

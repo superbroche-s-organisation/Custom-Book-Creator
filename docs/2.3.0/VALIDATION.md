@@ -59,3 +59,27 @@ The installed `D:/MCreator` has since changed to the newer SDK. A direct 2026.2 
 Evidence: `build/v23-test3-tests20263.log`, `build/v23-test3-presentation.log`, `build/v23-test3-tests20244.log`, `build/v23-test3-native20244.log`, `build/v23-test3-tests20222.log`, `build/v23-test3-20262-retained-core.log`, `build/v23-test3-build-final.log`, `build/v23-test3-native20263-final.log`, `build/v23-test3-compile-fabric2612.log`, `build/v23-test3-compile-neoforge263.log` and `build/v23-test3-compile-neoforge1211.log`.
 
 No complete interactive gameplay or multiplayer session is claimed. Regenerate workspace code after installation to test the menu option in Minecraft. No release or tag is created.
+
+## Release V2.3.0 — December 6, 2026
+
+The user approved publication after the third test snapshot. Production Java and game templates are unchanged from that tested snapshot; the final build changes the version to `2.3.0` and updates documentation. All four plugin variants are rebuilt separately.
+
+### Regression and compatibility checks
+
+- **MCreator 2026.3.49611:** all 28 test programs pass against the final ZIP.
+- **MCreator 2026.2.33518:** all 28 test programs pass against the final ZIP using a freshly downloaded official portable SDK, rather than the mixed-library fallback described above. SDK SHA-256 matches GitHub's published digest: `c32b062d834d58f869911e5ed4fa5c6171e676fe6148d81a8a5eba6037cd6a8b`.
+- **MCreator 2024.4:** the background, editor action, screen runtime and Save validation programs pass against the final ZIP.
+- **MCreator 2022.2:** plugin compilation, ABI/registration, JSON reload and all 12 generated-template checks pass against the final ZIP.
+- Every final plugin ZIP passes archive integrity, stable-version, author, customization-class and menu-setting checks. Packaging additionally verifies generator inventories, Java bytecode targets and the exact source archive inventory from the committed sources.
+
+### Native save and generation checks
+
+- **2026.3:** native registration, UI components, generation and storage/reload pass for read-only and writable books on NeoForge 26.3 and Fabric 26.1.2.
+- **2026.2:** the same checks pass on the bundled NeoForge 1.21.1 generator with the official SDK. The native UI fixture now detects the workspace-panel API instead of relying on the version label; that refactor is already present in stable 2026.2. Its initial fixture-compilation failure required no plugin change.
+- **2024.4:** both actual Save listeners pass on Forge 1.20.1 and NeoForge 1.21.1, followed by read-only/writable generation and storage/reload.
+
+The generated Minecraft code is unchanged from the successful Fabric 26.1.2, NeoForge 26.3 and NeoForge 1.21.1 compilation checks recorded for test 3. No additional full game launch, multiplayer or dedicated-server session is claimed.
+
+Evidence: `build/v230-tests20263.log`, `build/v230-tests20262.log`, `build/v230-tests20244.log`, `build/v230-tests20222.log`, `build/v230-native20263.log`, `build/v230-native20262-final.log`, `build/v230-native20244.log` and `build/v230-package.log`.
+
+Release assets are limited to the four installable MCreator ZIPs and one sources ZIP. Description, patch notes, icon and upload instructions remain in the repository. The GitHub API asset inventory is checked before publication; only these five ZIPs are uploaded.

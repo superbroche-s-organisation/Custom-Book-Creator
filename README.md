@@ -1,10 +1,10 @@
-# Custom Book Creator 2.3 — test build
+# Custom Book Creator 2.3
 
 Source code for **Custom Book Creator**, with separate plugin packages for **MCreator 2026.3, 2026.2, 2024.4 and 2022.2**.
 
 Author: **Superbroche**.
 
-**V2.3 (`2.3.0-test.3`) is available for testing, with source changes pushed to GitHub and no new GitHub release.** It adds MCreator 2026.3, NeoForge 26.3, Fabric 26.1.2 on 2026.3, and book backgrounds using native MCreator color controls or a GUI texture. The new **Customization** category, between **Visuals** and **Properties**, includes a live full-book preview and an option to show or hide the left category menu. Existing books retain their default appearance and visible menu. See the [V2.3 test notes](docs/2.3.0/PATCH_NOTES.md) and [validation](docs/2.3.0/VALIDATION.md).
+**[V2.3.0 is available on GitHub](https://github.com/superbroche-s-organisation/Custom-Book-Creator/releases/tag/v2.3.0).** It adds MCreator 2026.3, NeoForge 26.3, Fabric 26.1.2 on 2026.3, and book backgrounds using native MCreator color controls or a GUI texture. The new **Customization** category, between **Visuals** and **Properties**, includes a live full-book preview and an option to show or hide the left category menu. Existing books retain their default appearance and visible menu. Download the ZIP matching your MCreator version; the release contains four plugin ZIPs and one sources ZIP. See the [patch notes](docs/2.3.0/PATCH_NOTES.md), [validation](docs/2.3.0/VALIDATION.md), [English feature description](docs/2.3.0/MCREATOR_DESCRIPTION.md) and [MCreator upload instructions](docs/2.3.0/MCREATOR_UPLOAD.md).
 
 **V2.2** adds independent sound/music page elements using Minecraft's **Jukebox/Note Blocks** volume, general Undo/Redo and Delete, inline player writing with controls below the page, a scrollable category list, centered signing, detailed writing help and visual book-content translations. The translation editor displays white text while preserving actual colors, including rich copy/paste.
 

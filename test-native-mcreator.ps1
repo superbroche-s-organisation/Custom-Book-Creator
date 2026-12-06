@@ -13,7 +13,11 @@ try { & "$sdk/jdk/bin/jar.exe" xf "$sdk/mcreator.exe" net META-INF } finally { P
 if ($LASTEXITCODE -ne 0) { throw "Core extraction failed" }
 $cp = (@("$root/core", $plugin) + @(Get-ChildItem "$sdk/lib" -Filter "*.jar" | ForEach-Object FullName)) -join ";"
 $testSources = @("$PSScriptRoot/integration/NativeMCreatorSaveTest.java", "$PSScriptRoot/integration/NativeBookBackgroundUITest.java")
-if ((Get-Content -LiteralPath "$root/core/META-INF/MANIFEST.MF" -Raw) -match 'MCreator-Version: 2026\.3') {
+$mcreatorAPI = & "$sdk/jdk/bin/javap.exe" -cp "$root/core;$sdk/lib/*" net.mcreator.ui.MCreator
+if ($LASTEXITCODE -ne 0) { throw "Unable to inspect the MCreator API for the native fixture" }
+# The workspace-panel refactor also shipped in stable 2026.2. Detect its API
+# rather than assuming it is exclusive to the 2026.3 version label.
+if ($mcreatorAPI -match 'abstract .*getWorkspacePanel\(\)') {
     $uiTest = [IO.File]::ReadAllText("$PSScriptRoot/integration/NativeBookBackgroundUITest.java")
     $uiTest = $uiTest.Replace('super(null,null,false)', 'super(null,null)')
     $uiTest = $uiTest.Replace('@Override protected void reloadWorkspaceTabContentsImpl(){}',

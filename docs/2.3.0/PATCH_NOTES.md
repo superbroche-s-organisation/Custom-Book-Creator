@@ -1,8 +1,8 @@
-# Custom Book Creator V2.3 — test 3
+# Custom Book Creator V2.3.0
 
 Author: **Superbroche** | December 6, 2026
 
-Version: `2.3.0-test.3`. This build is for testing before publication. Source changes are pushed to GitHub; no GitHub release is created.
+Version: `2.3.0`. This release includes the three V2.3 test snapshots. Download the plugin ZIP matching your MCreator version from the [GitHub release](https://github.com/superbroche-s-organisation/Custom-Book-Creator/releases/tag/v2.3.0).
 
 ## Customization and preview
 
@@ -12,7 +12,7 @@ Uncheck **Show the category menu on the left** to hide the in-game sidebar. The 
 
 For GUI skins, hiding the sidebar preserves the right-hand page portion of the image. Save/reopen and general Undo/Redo retain the menu option. Regenerate workspace code after saving to apply the layout in Minecraft.
 
-## Test 2 update
+## Background controls
 
 Color selectors are now visible only in **Custom colors** mode. **GUI image** displays the GUI texture selector, and **Default** hides both sets of custom controls.
 
@@ -47,8 +47,8 @@ Existing books use Default until edited. Colors and GUI references survive savin
 
 The MCreator 2026.3 ZIP adds Fabric 26.1.2 item opening, book UI, writing, presets, signing, sound and starting-book templates. Networking uses the current Fabric serverbound/clientbound payload registries. Generated Java is compiled against Fabric Loader 0.20.1 and Fabric API 0.155.3+26.1.2.
 
-## Installation for testing
+## Installation
 
-Close MCreator, keep only one Custom Book Creator ZIP installed and use the ZIP matching your MCreator version. For the latest version, install `CustomBookCreator-MCreator2026.3-v2.3.0-test.3.zip`. Restart MCreator, save a book and regenerate existing workspace code before launching the mod. A separate compatible Fabric generator is needed for Fabric workspaces.
+Close MCreator, keep only one Custom Book Creator ZIP installed and use the ZIP matching your MCreator version. For the latest version, install `CustomBookCreator-MCreator2026.3-v2.3.0.zip`. Restart MCreator, save a book and regenerate existing workspace code before launching the mod. A separate compatible Fabric generator is needed for Fabric workspaces. The sources archive is not an installable plugin.
 
-Please test the three background modes, the live preview, both menu layouts, Undo/Redo, save/reopen, writing/signing and first-join starting books in your own mod before publication. Automated/native tests do not replace a complete gameplay test; see [validation](VALIDATION.md).
+Regression, native MCreator save/reload and generated-code compilation checks cover the changes. No complete interactive gameplay, multiplayer or dedicated-server session is claimed; see [validation](VALIDATION.md).
