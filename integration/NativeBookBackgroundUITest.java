@@ -50,11 +50,14 @@ public final class NativeBookBackgroundUITest {
                 editor[0] = constructor.newInstance(app, (Runnable)edits::incrementAndGet, picker);
             } catch (ReflectiveOperationException failure) { throw new AssertionError(failure); }
             editor[0].load(new BackgroundDesign("COLORS", "#123456", "#234567", "#345678", ""));
+            check(visible(editor[0], "colors") && !visible(editor[0], "imageRow"), "Color mode shows the wrong controls");
             check(pixel(editor[0],128,100)==0xFF123456,"Custom preview color is wrong");
             editor[0].load(new BackgroundDesign("GUI", "#123456", "#234567", "#345678", "background_audit"));
+            check(!visible(editor[0], "colors") && visible(editor[0], "imageRow"), "GUI mode must hide the color controls");
             check(editor[0].design().image().equals("background_audit"),"GUI selection not retained");
             check(pixel(editor[0],128,100)==Color.GREEN.getRGB(),"Preview does not crop the full-book skin consistently");
             editor[0].load(new BackgroundDesign("DEFAULT", null,null,null,""));
+            check(!visible(editor[0], "colors") && !visible(editor[0], "imageRow"), "Default mode must hide custom controls");
             check(editor[0].design().image().isEmpty(),"Reset left the old GUI image selected");
             check(pixel(editor[0],128,100)==0xFFFFF4D6,"Default preview changed");
             try {
@@ -71,6 +74,12 @@ public final class NativeBookBackgroundUITest {
         var g=target.createGraphics();g.translate(5,5);editor.paintPage(g);g.dispose();return target.getRGB(x+5,y+5);
     }
     private static void check(boolean value,String message){if(!value)throw new AssertionError(message);}
+    private static boolean visible(BookBackgroundEditor editor, String name) {
+        try {
+            Field field = BookBackgroundEditor.class.getDeclaredField(name); field.setAccessible(true);
+            return ((JComponent)field.get(editor)).isVisible();
+        } catch (ReflectiveOperationException failure) { throw new AssertionError(failure); }
+    }
     private static final class TestMCreator extends MCreator {
         private TestMCreator(){super(null,null,false);}
         @Override protected MainMenuBar createMenuBar(){return null;}

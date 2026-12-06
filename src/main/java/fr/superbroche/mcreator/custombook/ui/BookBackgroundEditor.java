@@ -88,7 +88,7 @@ public final class BookBackgroundEditor extends JPanel {
         return picker;
     }
     private void update() {
-        colors.setVisible(mode.getSelectedIndex() != 0); imageRow.setVisible(mode.getSelectedIndex() == 2);
+        colors.setVisible(mode.getSelectedIndex() == 1); imageRow.setVisible(mode.getSelectedIndex() == 2);
         revalidate(); repaint(); if (!loading) changed.run();
     }
     public void paintPage(Graphics2D graphics) {

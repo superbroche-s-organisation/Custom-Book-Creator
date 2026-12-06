@@ -1,8 +1,12 @@
-# Custom Book Creator V2.3 — test 1
+# Custom Book Creator V2.3 — test 2
 
 Author: **Superbroche** | December 5, 2026
 
-Version: `2.3.0-test.1`. This build is for testing before publication. Source changes are pushed to GitHub; no GitHub release is created.
+Version: `2.3.0-test.2`. This build is for testing before publication. Source changes are pushed to GitHub; no GitHub release is created.
+
+## Test 2 update
+
+Color selectors are now visible only in **Custom colors** mode. **GUI image** displays the GUI texture selector, and **Default** hides both sets of custom controls.
 
 ## MCreator 2026.3
 
@@ -37,6 +41,6 @@ The MCreator 2026.3 ZIP adds Fabric 26.1.2 item opening, book UI, writing, prese
 
 ## Installation for testing
 
-Close MCreator, keep only one Custom Book Creator ZIP installed and use the ZIP matching your MCreator version. For the latest version, install `CustomBookCreator-MCreator2026.3-v2.3.0-test.1.zip`. Restart MCreator, save a book and regenerate existing workspace code before launching the mod. A separate compatible Fabric generator is needed for Fabric workspaces.
+Close MCreator, keep only one Custom Book Creator ZIP installed and use the ZIP matching your MCreator version. For the latest version, install `CustomBookCreator-MCreator2026.3-v2.3.0-test.2.zip`. Restart MCreator, save a book and regenerate existing workspace code before launching the mod. A separate compatible Fabric generator is needed for Fabric workspaces.
 
 Please test the three background modes, Undo/Redo, save/reopen, writing/signing and first-join starting books in your own mod before publication. Automated/native tests do not replace a complete gameplay test; see [validation](VALIDATION.md).

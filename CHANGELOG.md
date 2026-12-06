@@ -1,3 +1,10 @@
+# Unreleased — 2.3.0-test.2
+
+Author: **Superbroche** | December 6, 2026
+
+- Hide the page, category and border color selectors when **GUI image** is selected. Color selectors appear only in **Custom colors** mode.
+- Verify the visibility of the color/image controls in all three modes using the native MCreator UI fixture.
+
 # Unreleased — 2.3.0-test.1
 
 Author: **Superbroche** | December 5, 2026

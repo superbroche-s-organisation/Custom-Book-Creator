@@ -32,3 +32,7 @@ Other retained targets keep their prior generator API adaptations and are covere
 Local logs: `build/v23-tests20263-final.log`, `build/v23-targeted20263.log`, `build/v23-targeted20262.log`, `build/v23-targeted20244.log`, `build/v23-legacy-final.log`, `build/v23-native20263-final.log`, `build/v23-native20244-final.log`, `build/v23-compile-fabric2612.log`, `build/v23-compile-neoforge263.log`, `build/v23-api-neoforge1211/compile.log` and `build/v23-package.log`.
 
 No complete interactive gameplay, multiplayer or dedicated-server session has been run for this snapshot. Native fixtures stop before analytics/desktop tab handling where applicable. Use the latest test ZIP in a backed-up workspace and test in-game behavior before authorizing a release. Sources are pushed without creating a tag, draft release or public release.
+
+## Test 2 — December 6, 2026
+
+`2.3.0-test.2` changes the background editor's control visibility: only Custom colors shows color selectors, only GUI image shows the texture selector, and Default hides both. The 2026.3 ZIP was rebuilt. The native UI fixture verifies visibility in all three modes, preview pixels and texture reset; generation/storage/reload also pass for read-only and writable books on NeoForge 26.3. Evidence: `build/v23-test2-build.log` and `build/v23-test2-native.log`. No game template or networking change was made for this update, so no additional game compilation was needed.

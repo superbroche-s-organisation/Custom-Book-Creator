@@ -4,7 +4,7 @@ Source code for **Custom Book Creator**, with separate plugin packages for **MCr
 
 Author: **Superbroche**.
 
-**V2.3 (`2.3.0-test.1`) is available for testing, with source changes pushed to GitHub and no new GitHub release.** It adds MCreator 2026.3, NeoForge 26.3, Fabric 26.1.2 on 2026.3, and book backgrounds using native MCreator color controls or a GUI texture. Choose **Visuals → Book background**. Existing books retain the default background. See the [V2.3 test notes](docs/2.3.0/PATCH_NOTES.md) and [validation](docs/2.3.0/VALIDATION.md).
+**V2.3 (`2.3.0-test.2`) is available for testing, with source changes pushed to GitHub and no new GitHub release.** It adds MCreator 2026.3, NeoForge 26.3, Fabric 26.1.2 on 2026.3, and book backgrounds using native MCreator color controls or a GUI texture. Choose **Visuals → Book background**. Existing books retain the default background. See the [V2.3 test notes](docs/2.3.0/PATCH_NOTES.md) and [validation](docs/2.3.0/VALIDATION.md).
 
 **V2.2** adds independent sound/music page elements using Minecraft's **Jukebox/Note Blocks** volume, general Undo/Redo and Delete, inline player writing with controls below the page, a scrollable category list, centered signing, detailed writing help and visual book-content translations. The translation editor displays white text while preserving actual colors, including rich copy/paste.
 
