@@ -1,3 +1,13 @@
+# Unreleased — 2.3.0-test.3
+
+Author: **Superbroche** | December 6, 2026
+
+- Add **Customization** between **Visuals** and **Properties**, with the book's background controls next to a live full-book preview.
+- Preview the selected page's actual title, styled text, images and buttons without editor selection handles or grid overlays.
+- Add **Show the category menu on the left**. Hiding it centers the page and removes the sidebar's drawing, click regions and scroll capture. Writing/signing remain available below the page.
+- Preserve the menu on older books and retain the page portion of GUI skins when it is hidden. Include the option in save/reload and general Undo/Redo.
+- Update the 2024.4 interaction-page validation index and adapt the new category to MCreator 2022.2's page API.
+
 # Unreleased — 2.3.0-test.2
 
 Author: **Superbroche** | December 6, 2026

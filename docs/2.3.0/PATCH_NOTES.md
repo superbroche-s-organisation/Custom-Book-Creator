@@ -1,8 +1,16 @@
-# Custom Book Creator V2.3 — test 2
+# Custom Book Creator V2.3 — test 3
 
-Author: **Superbroche** | December 5, 2026
+Author: **Superbroche** | December 6, 2026
 
-Version: `2.3.0-test.2`. This build is for testing before publication. Source changes are pushed to GitHub; no GitHub release is created.
+Version: `2.3.0-test.3`. This build is for testing before publication. Source changes are pushed to GitHub; no GitHub release is created.
+
+## Customization and preview
+
+A new **Customization** category sits between **Visuals** and **Properties**. Background controls have moved here, beside a live preview of the complete book. The preview uses the page currently selected in **Book editor**, including its title formatting, text, images and buttons. Selection handles and grid overlays stay in the editing canvas.
+
+Uncheck **Show the category menu on the left** to hide the in-game sidebar. The remaining page is centered, and the preview updates immediately. Page navigation and links remain available; the signing action moves below the page for writable books. Existing books keep their menu until you change this setting.
+
+For GUI skins, hiding the sidebar preserves the right-hand page portion of the image. Save/reopen and general Undo/Redo retain the menu option. Regenerate workspace code after saving to apply the layout in Minecraft.
 
 ## Test 2 update
 
@@ -25,13 +33,13 @@ Each target requires a compatible complete generator installed separately. A pac
 
 ## Book backgrounds
 
-Open **Visuals → Book background** and choose:
+Open **Customization → Book background** and choose:
 
 - **Default:** retain the existing book appearance.
 - **Custom colors:** use MCreator's native color selectors for the page, category sidebar and border.
 - **GUI image:** choose a GUI/screen texture from MCreator. One image stretches over the complete book area, including both panels and the gap. A 410 × 320 image matches the book's design proportions. The writing buttons below the page remain separate.
 
-The editor preview displays the page portion of the full-book skin. Grid snapping and existing text/title/element editing continue to work. Background changes participate in the book's general Undo/Redo. Selecting Default and clearing/reloading an image do not leave a stale texture selection.
+The Customization preview displays the full book; the Book editor canvas displays its page portion. Grid snapping and existing text/title/element editing continue to work. Background changes participate in the book's general Undo/Redo. Selecting Default and clearing/reloading an image do not leave a stale texture selection.
 
 Existing books use Default until edited. Colors and GUI references survive saving and reopening. The GUI texture is stored as a native screen-texture reference. Invalid settings fall back to valid defaults; missing assets retain their saved reference rather than silently erasing it.
 
@@ -41,6 +49,6 @@ The MCreator 2026.3 ZIP adds Fabric 26.1.2 item opening, book UI, writing, prese
 
 ## Installation for testing
 
-Close MCreator, keep only one Custom Book Creator ZIP installed and use the ZIP matching your MCreator version. For the latest version, install `CustomBookCreator-MCreator2026.3-v2.3.0-test.2.zip`. Restart MCreator, save a book and regenerate existing workspace code before launching the mod. A separate compatible Fabric generator is needed for Fabric workspaces.
+Close MCreator, keep only one Custom Book Creator ZIP installed and use the ZIP matching your MCreator version. For the latest version, install `CustomBookCreator-MCreator2026.3-v2.3.0-test.3.zip`. Restart MCreator, save a book and regenerate existing workspace code before launching the mod. A separate compatible Fabric generator is needed for Fabric workspaces.
 
-Please test the three background modes, Undo/Redo, save/reopen, writing/signing and first-join starting books in your own mod before publication. Automated/native tests do not replace a complete gameplay test; see [validation](VALIDATION.md).
+Please test the three background modes, the live preview, both menu layouts, Undo/Redo, save/reopen, writing/signing and first-join starting books in your own mod before publication. Automated/native tests do not replace a complete gameplay test; see [validation](VALIDATION.md).

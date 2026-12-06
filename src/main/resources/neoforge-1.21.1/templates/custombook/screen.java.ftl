@@ -23,12 +23,13 @@ public class ${name}BookScreen extends Screen {
 
     private static final int PAGE_W = 256;
     private static final int PAGE_H = 320;
-    private static final int SIDEBAR_W = 140;
-    private static final int GAP_W = 14;
+    private static final boolean SHOW_CATEGORY_MENU = ${data.isBookSidebarVisible()?c};
+    private static final int SIDEBAR_W = SHOW_CATEGORY_MENU ? 140 : 0;
+    private static final int GAP_W = SHOW_CATEGORY_MENU ? 14 : 0;
     private static final int PAD = 5;
     private static final int CONTENT_W = SIDEBAR_W + GAP_W + PAGE_W;
     private static final int DESIGN_W = CONTENT_W + PAD * 2;
-    private static final int DESIGN_H = PAGE_H + PAD * 2 + <#if data.hasWritingZones()>50<#else>0</#if>;
+    private static final int DESIGN_H = PAGE_H + PAD * 2 + <#if data.hasWritingZones()>(SHOW_CATEGORY_MENU ? 50 : 64)<#else>0</#if>;
     private static final int DEFAULT_SIZE = 12;
     private static final int CATEGORY_ROWS = 11;
     private static final boolean BOOK_BACKGROUND_IMAGE = ${ (data.getBookBackgroundMode() == "GUI")?c};
@@ -214,20 +215,23 @@ public class ${name}BookScreen extends Screen {
         int sideY = PAD;
 
         <#if data.getBookBackgroundMode() == "DEFAULT">
-        fillD(graphics, startX, sideY, startX + SIDEBAR_W, sideY + PAGE_H, 0xEE28231F);
-        fillD(graphics, startX + 5, sideY + 5, startX + SIDEBAR_W - 5, sideY + PAGE_H - 5, 0xFF342D27);
+        if (SHOW_CATEGORY_MENU) fillD(graphics, startX, sideY, startX + SIDEBAR_W, sideY + PAGE_H, 0xEE28231F);
+        if (SHOW_CATEGORY_MENU) fillD(graphics, startX + 5, sideY + 5, startX + SIDEBAR_W - 5, sideY + PAGE_H - 5, 0xFF342D27);
         fillD(graphics, pageX - 3, pageY - 3, pageX + PAGE_W + 3, pageY + PAGE_H + 3, 0xFF6C5033);
         fillD(graphics, pageX, pageY, pageX + PAGE_W, pageY + PAGE_H, 0xFFFFF4D6);
         <#else>
-        fillD(graphics, startX, sideY, startX + SIDEBAR_W, sideY + PAGE_H, parseHexColor("${data.getBookBorderColor()}", 0xFF6C5033));
-        fillD(graphics, startX + 5, sideY + 5, startX + SIDEBAR_W - 5, sideY + PAGE_H - 5, parseHexColor("${data.getBookSidebarColor()}", 0xFF342D27));
+        if (SHOW_CATEGORY_MENU) fillD(graphics, startX, sideY, startX + SIDEBAR_W, sideY + PAGE_H, parseHexColor("${data.getBookBorderColor()}", 0xFF6C5033));
+        if (SHOW_CATEGORY_MENU) fillD(graphics, startX + 5, sideY + 5, startX + SIDEBAR_W - 5, sideY + PAGE_H - 5, parseHexColor("${data.getBookSidebarColor()}", 0xFF342D27));
         fillD(graphics, pageX - 3, pageY - 3, pageX + PAGE_W + 3, pageY + PAGE_H + 3, parseHexColor("${data.getBookBorderColor()}", 0xFF6C5033));
         fillD(graphics, pageX, pageY, pageX + PAGE_W, pageY + PAGE_H, parseHexColor("${data.getBookPageColor()}", 0xFFFFF4D6));
         <#if data.getBookBackgroundMode() == "GUI" && data.getBookBackgroundImage()?has_content>
-        renderResourceImage(graphics, "${data.getBookBackgroundImage()?j_string}", "SCREEN", startX, sideY, CONTENT_W, PAGE_H);
+        enableDesignScissor(graphics, startX, sideY, CONTENT_W, PAGE_H);
+        renderResourceImage(graphics, "${data.getBookBackgroundImage()?j_string}", "SCREEN", startX - (SHOW_CATEGORY_MENU ? 0 : 154), sideY, 410, PAGE_H);
+        graphics.disableScissor();
         </#if>
         </#if>
 
+        if (SHOW_CATEGORY_MENU) {
         drawCenteredD(graphics, Component.literal(translated("title", "${data.getSafeBookTitle()?j_string}")), startX + SIDEBAR_W / 2, sideY + 16, 0xFFFFE5B8);
         renderCategories(graphics, startX + 13, sideY + 42, SIDEBAR_W - 26);
         <#if data.hasWritingZones()>
@@ -241,6 +245,23 @@ public class ${name}BookScreen extends Screen {
         if (inlineField != null) {
             enableDesignScissor(graphics, startX + 5, sideY + 25, SIDEBAR_W - 10, 15);
             drawTextD(graphics, Component.literal(writing.status), startX + 7, sideY + 28, 0xFFFFE5B8);
+            graphics.disableScissor();
+        }
+        </#if>
+        }
+        <#if data.hasWritingZones()>
+        if (!SHOW_CATEGORY_MENU) {
+            if (inlineField == null) {
+                String status = writing.signed ? "Signed: " + writing.author : writing.pending ? "Loading..."
+                        : writing.writable && ${package}.book.${name}BookWritingData.ALLOW_SIGNING ? "Sign book..." : "Read only";
+                enableDesignScissor(graphics, pageX + 7, pageY + PAGE_H + 7, PAGE_W - 14, 20);
+                drawCenteredD(graphics, Component.literal(status), pageX + PAGE_W / 2, pageY + PAGE_H + 15, 0xFFFFE5B8);
+                graphics.disableScissor();
+                if (writing.writable && ${package}.book.${name}BookWritingData.ALLOW_SIGNING)
+                    addClickRegion(pageX + 7, pageY + PAGE_H + 7, PAGE_W - 14, 20, "sign", "");
+            }
+            enableDesignScissor(graphics, pageX + 4, pageY + PAGE_H + 53, PAGE_W - 8, 11);
+            drawTextD(graphics, Component.literal(writing.status), pageX + 4, pageY + PAGE_H + 55, 0xFFFFE5B8);
             graphics.disableScissor();
         }
         </#if>
@@ -329,6 +350,7 @@ public class ${name}BookScreen extends Screen {
     }
 
     private void renderCategories(GuiGraphics graphics, int x, int y, int w) {
+        if (!SHOW_CATEGORY_MENU) return;
         if (CATEGORIES.length == 0) {
             drawTextD(graphics, Component.literal("No categories"), x, y, 0xFFFFE8B8);
             return;
@@ -360,7 +382,7 @@ public class ${name}BookScreen extends Screen {
     }
 
     private boolean categoryMenuContains(double mouseX, double mouseY) {
-        return mouseX >= sx(PAD + 9) && mouseX < sx(PAD + SIDEBAR_W - 9)
+        return SHOW_CATEGORY_MENU && mouseX >= sx(PAD + 9) && mouseX < sx(PAD + SIDEBAR_W - 9)
                 && mouseY >= sy(PAD + 38) && mouseY < sy(PAD + 38 + Math.min(CATEGORY_ROWS, CATEGORIES.length) * 23);
     }
 

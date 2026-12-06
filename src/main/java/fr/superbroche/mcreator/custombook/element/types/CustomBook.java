@@ -56,6 +56,7 @@ IItemWithTexture {
     public String bookPageColor = "#FFF4D6";
     public String bookSidebarColor = "#342D27";
     public String bookBorderColor = "#6C5033";
+    public Boolean showCategoryMenu = true;
     @TextureReference(value=TextureType.SCREEN)
     public TextureHolder bookBackgroundTexture;
     public LogicProcedure writingPermission = new LogicProcedure(null, true);
@@ -87,19 +88,25 @@ IItemWithTexture {
 
     public static final class BackgroundDesign {
         private final String mode, page, sidebar, border, image;
+        private final boolean showMenu;
         public BackgroundDesign(String mode, String page, String sidebar, String border, String image) {
+            this(mode, page, sidebar, border, image, true);
+        }
+        public BackgroundDesign(String mode, String page, String sidebar, String border, String image, boolean showMenu) {
             mode = Set.of("DEFAULT", "COLORS", "GUI").contains(mode == null ? "" : mode) ? mode : "DEFAULT";
             page = backgroundColor(page, "#FFF4D6");
             sidebar = backgroundColor(sidebar, "#342D27");
             border = backgroundColor(border, "#6C5033");
             image = normalizeItemTextureReference(image);
             this.mode = mode; this.page = page; this.sidebar = sidebar; this.border = border; this.image = image;
+            this.showMenu = showMenu;
         }
         public String mode() { return mode; }
         public String page() { return page; }
         public String sidebar() { return sidebar; }
         public String border() { return border; }
         public String image() { return image; }
+        public boolean showMenu() { return showMenu; }
     }
 
     private static String backgroundColor(String value, String fallback) {
@@ -108,12 +115,13 @@ IItemWithTexture {
 
     public BackgroundDesign getBookBackground() {
         return new BackgroundDesign(bookBackgroundMode, bookPageColor, bookSidebarColor, bookBorderColor,
-                bookBackgroundTexture == null ? "" : bookBackgroundTexture.getRawTextureName());
+                bookBackgroundTexture == null ? "" : bookBackgroundTexture.getRawTextureName(), isBookSidebarVisible());
     }
     public void setBookBackground(BackgroundDesign design) {
         if (design == null) design = new BackgroundDesign(null, null, null, null, null);
         bookBackgroundMode = design.mode(); bookPageColor = design.page();
         bookSidebarColor = design.sidebar(); bookBorderColor = design.border();
+        showCategoryMenu = design.showMenu();
         bookBackgroundTexture = design.image().isEmpty() ? null : new TextureHolder(
                 getModElement() == null ? null : getModElement().getWorkspace(), design.image());
     }
@@ -122,6 +130,7 @@ IItemWithTexture {
     public String getBookSidebarColor() { return getBookBackground().sidebar(); }
     public String getBookBorderColor() { return getBookBackground().border(); }
     public String getBookBackgroundImage() { return getBookBackground().image(); }
+    public boolean isBookSidebarVisible() { return showCategoryMenu == null || showCategoryMenu; }
 
     public List<BookCategory> getBookCategories() {
         if (this.categories == null) {

@@ -60,6 +60,29 @@ public final class NativeBookBackgroundUITest {
             check(!visible(editor[0], "colors") && !visible(editor[0], "imageRow"), "Default mode must hide custom controls");
             check(editor[0].design().image().isEmpty(),"Reset left the old GUI image selected");
             check(pixel(editor[0],128,100)==0xFFFFF4D6,"Default preview changed");
+            editor[0].setPreviewContent(() -> new BookBackgroundEditor.PreviewContent(
+                    "Preview guide", java.util.List.of("General", "Advanced"), 0, 0, 2, true, true), graphics -> {
+                graphics.setColor(Color.BLACK); graphics.setFont(new java.awt.Font("SansSerif", java.awt.Font.PLAIN, 12));
+                graphics.drawString("Live page content", 18, 60);
+            });
+            check(editor[0].previewDesignSize().width == 410, "Complete preview lost the sidebar");
+            try {
+                Field menu = BookBackgroundEditor.class.getDeclaredField("showMenu"); menu.setAccessible(true);
+                ((JCheckBox)menu.get(editor[0])).doClick();
+                check(!editor[0].design().showMenu() && editor[0].previewDesignSize().width == 256,
+                        "Hidden menu did not resize the book preview");
+                var stored = new fr.superbroche.mcreator.custombook.element.types.CustomBook(null);
+                stored.setBookBackground(editor[0].design());
+                stored = new com.google.gson.Gson().fromJson(new com.google.gson.Gson().toJson(stored), stored.getClass());
+                check(!stored.isBookSidebarVisible(), "Menu visibility was not persisted");
+                var component = editor[0].bookPreview(); component.setSize(700, 600);
+                BufferedImage screenshot = new BufferedImage(700, 600, BufferedImage.TYPE_INT_ARGB);
+                var g = screenshot.createGraphics(); component.paint(g); g.dispose();
+                ImageIO.write(screenshot, "png", java.nio.file.Path.of("customization-preview-hidden.png").toFile());
+                ((JCheckBox)menu.get(editor[0])).doClick();
+                g = screenshot.createGraphics(); component.paint(g); g.dispose();
+                ImageIO.write(screenshot, "png", java.nio.file.Path.of("customization-preview-visible.png").toFile());
+            } catch (ReflectiveOperationException | java.io.IOException failure) { throw new AssertionError(failure); }
             try {
                 Field page = BookBackgroundEditor.class.getDeclaredField("page"); page.setAccessible(true);
                 ((JColor)page.get(editor[0])).setColor(Color.RED);

@@ -1,4 +1,4 @@
-# V2.3 test 1 validation
+# V2.3 validation
 
 Author: **Superbroche** | December 5, 2026
 
@@ -36,3 +36,26 @@ No complete interactive gameplay, multiplayer or dedicated-server session has be
 ## Test 2 — December 6, 2026
 
 `2.3.0-test.2` changes the background editor's control visibility: only Custom colors shows color selectors, only GUI image shows the texture selector, and Default hides both. The 2026.3 ZIP was rebuilt. The native UI fixture verifies visibility in all three modes, preview pixels and texture reset; generation/storage/reload also pass for read-only and writable books on NeoForge 26.3. Evidence: `build/v23-test2-build.log` and `build/v23-test2-native.log`. No game template or networking change was made for this update, so no additional game compilation was needed.
+
+## Test 3 — December 6, 2026
+
+### Customization and preview
+
+- The new Customization page sits between Visuals and Properties and uses the existing page renderer for its full-book preview.
+- The presentation-renderer test checks actual body text, suppresses selection borders, and verifies that painting preserves editor selection.
+- Native UI checks cover visible/hidden-menu preview dimensions, the menu checkbox, JSON persistence, all three background control modes and real native color/texture components. Both preview layouts were rendered to PNG and visually inspected. These are Swing component checks, not a full desktop session.
+- All 28 regression programs pass on 2026.3. The later presentation-renderer assertion also passes. MCreator 2024.4 passes focused background, editor action and Save validation tests; its native checks exercise both Save buttons and read-only/writable storage/reload on Forge 1.20.1 and NeoForge 1.21.1 after the interaction-page index changed.
+- MCreator 2022.2 passes plugin compilation, ABI/registration, JSON reload and 12 generated-template checks after adapting the new category to its older page API.
+
+### Hidden-menu runtime
+
+- Missing/null visibility settings preserve the menu on older books. Saved hidden-menu flags survive reload.
+- Screen-logic tests verify that hidden categories create no labels/click regions and do not capture mouse-wheel scrolling. Generated writable-book fixtures use the hidden layout, including the signing footer and GUI-image crop.
+- Native 2026.3 registration, generation, save and reload pass for read-only/writable books on NeoForge 26.3 and Fabric 26.1.2. The final rebuilt ZIP passes these checks again.
+- Real Gradle `compileJava` passes on Fabric 26.1.2 and NeoForge 26.3 with the newly generated hidden-menu code. Generated Java also compiles against the available NeoForge 1.21.1 / 21.1.265 cache; two event-bus deprecation warnings remain.
+
+The installed `D:/MCreator` has since changed to the newer SDK. A direct 2026.2 build attempt therefore found its removed `IItem` API. Compatibility compilation and focused tests use the retained 2026.2 core classes, with the current Java runtime/dependency libraries; this is an ABI/regression check, not a new complete 2026.2 SDK installation test. The older 1.21.1 game-JAR cache path was also stale and was replaced by the available 21.1.265 cache for the API compilation above. Neither fixture adjustment required a plugin behavior change.
+
+Evidence: `build/v23-test3-tests20263.log`, `build/v23-test3-presentation.log`, `build/v23-test3-tests20244.log`, `build/v23-test3-native20244.log`, `build/v23-test3-tests20222.log`, `build/v23-test3-20262-retained-core.log`, `build/v23-test3-build-final.log`, `build/v23-test3-native20263-final.log`, `build/v23-test3-compile-fabric2612.log`, `build/v23-test3-compile-neoforge263.log` and `build/v23-test3-compile-neoforge1211.log`.
+
+No complete interactive gameplay or multiplayer session is claimed. Regenerate workspace code after installation to test the menu option in Minecraft. No release or tag is created.

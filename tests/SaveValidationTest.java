@@ -33,7 +33,7 @@ public final class SaveValidationTest {
                 set(gui, "onBookSigned", signed);
                 check(permission.getValidator() == null && signed.getValidator() == null,
                         "Default procedure selectors unexpectedly have validators");
-                for (int page = 0; page < 4; page++)
+                for (int page = 0; page < 5; page++)
                     check(valid(gui, validatePage, page), "Unconfigured optional selector blocks page " + page);
 
                 Class<?> validator = Class.forName("net.mcreator.ui.validation.Validator");
@@ -43,20 +43,20 @@ public final class SaveValidationTest {
                         (proxy, method, values) -> passed);
                 Method setValidator = permission.getClass().getMethod("setValidator", validator);
                 setValidator.invoke(permission, passValidator);
-                check(valid(gui, validatePage, 2), "Valid permission cannot save beside an unvalidated signed hook");
+                check(valid(gui, validatePage, 3), "Valid permission cannot save beside an unvalidated signed hook");
 
                 Class<?> type = Class.forName("net.mcreator.ui.validation.Validator$ValidationResultType");
                 Object error = result.getConstructor(type, String.class).newInstance(type.getField("ERROR").get(null), "Invalid procedure");
                 Object failValidator = Proxy.newProxyInstance(validator.getClassLoader(), new Class<?>[]{validator},
                         (proxy, method, values) -> error);
                 setValidator.invoke(permission, failValidator);
-                check(!valid(gui, validatePage, 2), "Configured validation errors must still block saving");
+                check(!valid(gui, validatePage, 3), "Configured validation errors must still block saving");
                 setValidator.invoke(permission, new Object[]{null});
                 signed.getClass().getMethod("setValidator", validator).invoke(signed, failValidator);
-                check(!valid(gui, validatePage, 2), "Signed-hook validation errors must still block saving");
+                check(!valid(gui, validatePage, 3), "Signed-hook validation errors must still block saving");
                 set(gui, "writingPermission", null);
                 set(gui, "onBookSigned", null);
-                check(valid(gui, validatePage, 2), "Absent optional selectors must be accepted");
+                check(valid(gui, validatePage, 3), "Absent optional selectors must be accepted");
             } catch (Throwable failure) {
                 throw new AssertionError("MCreator pre-save validation failed", failure);
             }

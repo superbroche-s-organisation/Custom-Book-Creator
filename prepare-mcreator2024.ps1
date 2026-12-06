@@ -20,7 +20,7 @@ foreach ($file in Get-ChildItem -LiteralPath $root -Filter "*.java" -File -Recur
         var result = new net.mcreator.ui.validation.AggregatedValidationResult();
         // 2024.4 returns null for optional controls without a validator;
         // its aggregation dereferences that null before either Save action.
-        if (page == 2) {
+        if (page == 3) {
             if (writingPermission != null && writingPermission.getValidator() != null)
                 result.addValidationElement(writingPermission);
             if (onBookSigned != null && onBookSigned.getValidator() != null)

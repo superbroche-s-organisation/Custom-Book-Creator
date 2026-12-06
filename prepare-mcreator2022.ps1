@@ -54,6 +54,7 @@ CUSTOMBOOK = ModElementTypeLoader.register(new ModElementType<CustomBook>("custo
         $text = $text.Replace('refreshListKeepSelected(AbstractProcedureSelector.ReloadContext.create(app.getWorkspace()))',
             'refreshListKeepSelected()')
         $text = $text.Replace('this.createEditorPage(), false)', 'this.createEditorPage())')
+        $text = $text.Replace('this.createCustomizationPage(), false)', 'this.createCustomizationPage())')
         $text = $text.Replace('    public void reloadDataLists() {', @'
     @Override protected net.mcreator.ui.validation.AggregatedValidationResult validatePage(int page) {
         return new net.mcreator.ui.validation.AggregatedValidationResult();

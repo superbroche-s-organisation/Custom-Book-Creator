@@ -75,7 +75,34 @@ public final class BookEditorActionsTest {
         for(int i=0;i<100;i++) history.push(new BookEditHistory.State(""+i,null,null,false));
         int count=0; while(history.canUndo()) { history.undo();count++; }
         check(count == 63, "History is not bounded");
+        step(BookEditorActionsTest::verifyPresentationPreview);
         System.out.println("BOOK_EDITOR_ACTIONS_OK add/delete/move, toolbar undo/redo, branching, stable translation keys");
+    }
+    private static void verifyPresentationPreview() throws Exception {
+        Object canvas = get("previewCanvas");
+        Field selected = canvas.getClass().getDeclaredField("selected"); selected.setAccessible(true);
+        Object previous = selected.get(canvas), previousElement = get("activeElement");
+        boolean previousTitle = (boolean)get("editingTitle");
+        var oldElements = new ArrayList<>(page().elements);
+        try {
+            CustomBook.BookElement body = CustomBook.BookElement.text("Live preview body");
+            body.x = 18; body.y = 48; body.width = 220; body.height = 220;
+            page().elements.clear(); page().elements.add(body);
+            selected.set(canvas, body); set("activeElement", body); set("editingTitle", true);
+            var image = new java.awt.image.BufferedImage(256,320,java.awt.image.BufferedImage.TYPE_INT_ARGB);
+            var graphics = image.createGraphics();
+            Method paint = canvas.getClass().getDeclaredMethod("paintPresentation", java.awt.Graphics2D.class);
+            paint.setAccessible(true); paint.invoke(canvas, graphics); graphics.dispose();
+            check(image.getRGB(18,48) == 0, "Presentation preview still draws the selected text element's editing border");
+            boolean bodyVisible = false;
+            for (int y=49;y<80;y++) for (int x=19;x<220;x++) if ((image.getRGB(x,y)>>>24)!=0) bodyVisible=true;
+            check(bodyVisible, "Presentation preview is not rendering the actual page text");
+            check(selected.get(canvas)==body && get("activeElement")==body && (boolean)get("editingTitle"),
+                    "Painting the customization preview changed editor selection");
+        } finally {
+            page().elements.clear(); page().elements.addAll(oldElements);
+            selected.set(canvas, previous); set("activeElement", previousElement); set("editingTitle", previousTitle);
+        }
     }
     private static void create() throws Exception {
         Field unsafe = sun.misc.Unsafe.class.getDeclaredField("theUnsafe"); unsafe.setAccessible(true);

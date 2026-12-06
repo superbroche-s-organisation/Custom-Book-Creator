@@ -265,6 +265,7 @@ extends ModElementGUI<CustomBook> {
         this.configureCompactPropertyFields();
         this.bookBackground = new fr.superbroche.mcreator.custombook.ui.BookBackgroundEditor(app, this::bookEdited);
         this.addPage(CustomBookGUI.tr("page.visuals"), this.createVisualsPage());
+        this.addPage(tr("page.customization"), this.createCustomizationPage(), false);
         this.addPage(CustomBookGUI.tr("page.properties"), this.createPropertiesPage());
         this.addPage(tr("page.interaction"), this.createInteractionPage());
         this.addPage(CustomBookGUI.tr("page.book_editor"), this.createEditorPage(), false);
@@ -457,9 +458,46 @@ extends ModElementGUI<CustomBook> {
         this.addRow(jPanel2, gridBagConstraints, n++, CustomBookGUI.tr("field.glowing_effect"), jPanel5, "custombook/visuals/glow");
         JPanel visuals = new JPanel(new BorderLayout(8, 14));
         visuals.add(jPanel2, BorderLayout.NORTH);
-        if (bookBackground != null) visuals.add(bookBackground, BorderLayout.CENTER);
+
         jPanel.add(visuals, BorderLayout.NORTH);
         return jPanel;
+    }
+
+    private JComponent createCustomizationPage() {
+        JPanel controls = new JPanel(new BorderLayout());
+        controls.setBorder(new EmptyBorder(10, 10, 10, 10));
+        controls.add(bookBackground, BorderLayout.NORTH);
+        JScrollPane settings = new JScrollPane(controls);
+        settings.setPreferredSize(new Dimension(420, 460)); settings.setMinimumSize(new Dimension(280, 200));
+        bookBackground.setPreviewContent(this::customizationPreviewContent, previewCanvas::paintPresentation);
+        JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, settings, bookBackground.bookPreview());
+        split.setResizeWeight(.35); split.setContinuousLayout(true); split.setBorder(new EmptyBorder(8, 8, 8, 8));
+        bookTitle.getDocument().addDocumentListener(new DocumentListener() {
+            public void insertUpdate(DocumentEvent event) { bookBackground.refreshBookPreview(); }
+            public void removeUpdate(DocumentEvent event) { bookBackground.refreshBookPreview(); }
+            public void changedUpdate(DocumentEvent event) { bookBackground.refreshBookPreview(); }
+        });
+        allowSigning.addActionListener(event -> bookBackground.refreshBookPreview());
+        return split;
+    }
+
+    private fr.superbroche.mcreator.custombook.ui.BookBackgroundEditor.PreviewContent customizationPreviewContent() {
+        java.util.List<String> names = new ArrayList<>();
+        int categoryIndex = 0, pageIndex = 0, pageCount = 1;
+        boolean writing = false;
+        for (int i = 0; i < rootNode.getChildCount(); i++) {
+            DefaultMutableTreeNode category = (DefaultMutableTreeNode)rootNode.getChildAt(i);
+            names.add(String.valueOf(category.getUserObject()));
+            for (int j = 0; j < category.getChildCount(); j++) {
+                Object value = ((DefaultMutableTreeNode)category.getChildAt(j)).getUserObject();
+                if (value instanceof CustomBook.BookPage page) {
+                    if (page == activePage) { categoryIndex = i; pageIndex = j; pageCount = category.getChildCount(); }
+                    if (page.elements != null && page.elements.stream().anyMatch(element -> element != null && "INPUT".equals(element.type))) writing = true;
+                }
+            }
+        }
+        return new fr.superbroche.mcreator.custombook.ui.BookBackgroundEditor.PreviewContent(
+                safeText(bookTitle, "Custom Book"), names, categoryIndex, pageIndex, pageCount, writing, allowSigning.isSelected());
     }
 
     private JComponent createInteractionPage() {
@@ -2345,6 +2383,7 @@ extends ModElementGUI<CustomBook> {
 
     private void bookEdited() {
         previewCanvas.repaint();
+        if (bookBackground != null) bookBackground.refreshBookPreview();
         queueBookHistory();
     }
 
@@ -3365,6 +3404,23 @@ extends ModElementGUI<CustomBook> {
             });
         }
 
+        private boolean presentationPreview;
+        void paintPresentation(Graphics2D graphics) {
+            if (page == null) return;
+            boolean previous = presentationPreview; presentationPreview = true;
+            try {
+                if (page.showTitle) paintPageTitle(graphics);
+                var context = customizationPreviewContent();
+                for (CustomBook.BookElement element : page.getBookElements()) {
+                    if ("SOUND".equals(element.type) && !"BUTTON".equals(element.getSoundTrigger())) continue;
+                    if ("NAV_PREV".equals(element.type) && context.pageIndex() == 0 && context.categoryIndex() == 0) continue;
+                    if ("NAV_NEXT".equals(element.type) && context.pageIndex() + 1 >= context.pageCount()
+                            && (hideNextArrowAtCategoryEnd.isSelected() || context.categoryIndex() + 1 >= context.categories().size())) continue;
+                    Graphics2D layer = (Graphics2D)graphics.create(); paintElement(layer, element); layer.dispose();
+                }
+            } finally { presentationPreview = previous; }
+        }
+
         void setPage(CustomBook.BookPage bookPage) {
             this.draggingTitle = false;
             this.page = bookPage;
@@ -3373,6 +3429,7 @@ extends ModElementGUI<CustomBook> {
             this.resizing = false;
             this.resizeHandle = ResizeHandle.NONE;
             this.repaint();
+            if (bookBackground != null) bookBackground.refreshBookPreview();
         }
 
         private double scale() {
@@ -3660,7 +3717,7 @@ extends ModElementGUI<CustomBook> {
                 graphics.setColor(Color.decode(title.barColor));
                 graphics.fillRect(layout.barX(), layout.barY(), layout.barWidth(), layout.barHeight());
             }
-            if (CustomBookGUI.this.editingTitle) {
+            if (CustomBookGUI.this.editingTitle && !presentationPreview) {
                 graphics.setColor(new Color(45, 125, 225));
                 graphics.drawRect(layout.x(), layout.y(), layout.width(), layout.height());
             }
@@ -3714,6 +3771,7 @@ extends ModElementGUI<CustomBook> {
                 }
             }
             graphics2D.setClip(shape);
+            if (presentationPreview) return;
             if (bookElement == this.selected) {
                 boolean bl;
                 graphics2D.setColor(new Color(45, 125, 225));

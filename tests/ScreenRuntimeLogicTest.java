@@ -52,6 +52,7 @@ public final class ScreenRuntimeLogicTest {
                     private static final int DEFAULT_SIZE = 12;
                     private static final int CATEGORY_ROWS = 11, PAD = 5, SIDEBAR_W = 140;
                     private static final boolean BOOK_BACKGROUND_IMAGE = false;
+                    private static boolean SHOW_CATEGORY_MENU = true;
                     private static final int BOOK_SIDEBAR_COLOR = 0xFF342D27;
                     private static Category[] CATEGORIES;
                     private static boolean HIDE_NEXT_ARROW_AT_CATEGORY_END;
@@ -150,6 +151,12 @@ public final class ScreenRuntimeLogicTest {
                         screen.clickRegions.clear();
                         screen.renderCategories(new Graphics(), 13, 47, 114);
                         check(screen.categoryMenuScroll == 14 && screen.clickable("category", "c24"), "Last categories inaccessible");
+                        SHOW_CATEGORY_MENU = false;
+                        screen.clickRegions.clear(); screen.labels.clear();
+                        screen.renderCategories(new Graphics(), 13, 47, 114);
+                        check(screen.clickRegions.isEmpty() && screen.labels.isEmpty(), "Hidden menu still paints categories or creates click regions");
+                        check(!screen.mouseScrolled(20, 100, 0, -1), "Hidden category menu still intercepts scrolling");
+                        SHOW_CATEGORY_MENU = true;
                         screen.selectCategoryById("c0");
                         check(screen.categoryMenuScroll == 0, "Selected category not revealed");
                         screen.selectPageById("p24");

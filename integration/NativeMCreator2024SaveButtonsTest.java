@@ -65,6 +65,7 @@ public final class NativeMCreator2024SaveButtonsTest {
         SaveProbe(MCreator app, ModElement element) { super(app, element, false); }
         @Override protected void initGUI() {
             addPage("Visuals", new JPanel());
+            addPage("Customization", new JPanel());
             addPage("Properties", new JPanel());
             try {
                 Method interaction = CustomBookGUI.class.getDeclaredMethod("createInteractionPage");

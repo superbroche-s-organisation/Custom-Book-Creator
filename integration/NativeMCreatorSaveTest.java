@@ -87,7 +87,7 @@ public final class NativeMCreatorSaveTest {
             workspace.addModElement(element);
             for (boolean writable : new boolean[]{false, true}) {
                 if (writable) book.getBookCategories().get(0).pages.get(0).elements.add(CustomBook.BookElement.input());
-                book.setBookBackground(new CustomBook.BackgroundDesign(writable ? "GUI" : "COLORS", "#123456", "#234567", "#345678", "background_audit"));
+                book.setBookBackground(new CustomBook.BackgroundDesign(writable ? "GUI" : "COLORS", "#123456", "#234567", "#345678", "background_audit", !writable));
                 workspace.getModElementManager().storeModElement(book);
                 if (!workspace.getGenerator().generateBase()) throw new AssertionError(profile + ": base generation failed");
                 if (!workspace.getGenerator().generateElement(book)) throw new AssertionError(profile + ": book generation failed");
@@ -98,7 +98,8 @@ public final class NativeMCreatorSaveTest {
                 if (!(element.getGeneratableElement() instanceof CustomBook)) throw new AssertionError("Stored book cannot reload");
                 CustomBook restored = (CustomBook) element.getGeneratableElement();
                 if (!restored.getBookBackgroundMode().equals(writable ? "GUI" : "COLORS")
-                        || !restored.getBookPageColor().equals("#123456") || !restored.getBookBackgroundImage().equals("background_audit"))
+                        || !restored.getBookPageColor().equals("#123456") || !restored.getBookBackgroundImage().equals("background_audit")
+                        || restored.isBookSidebarVisible() == writable)
                     throw new AssertionError("Book background did not survive native storage/reload");
                 System.out.println("NATIVE_SAVE_OK " + profile + " writable=" + writable);
             }
